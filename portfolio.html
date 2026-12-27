@@ -1,0 +1,811 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="description" content="Achraf Leyne, développeur web à Québec. Commandes et rendez-vous en ligne pour restaurants, garages, cliniques et salons — prix fixes de 99 $ et 149 $.">
+<link rel="icon" href="data:,">
+<title>Achraf Leyne — Développeur web à Québec</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Newsreader:ital,opsz,wght@1,6..72,500;1,6..72,600&display=swap" rel="stylesheet">
+<style>
+/* ————— Système : une seule palette, une seule échelle —————
+   Vert pin profond (primaire) + ambre (accent, usage rare)
+   + neutres teintés du même vert. Aucun dégradé, aucune couleur
+   par démo : les trois démos partagent les mêmes styles.      */
+:root{
+  --bg:#f6f7f6;
+  --surface:#ffffff;
+  --ink:#182420;
+  --muted:#54655e;
+  --line:#dce3df;
+  --line-strong:#c3cec8;
+  --primary:#0e3a36;
+  --primary-hover:#14524c;
+  --primary-soft:#e8efec;
+  --accent:#e3a63d;          /* sur fond foncé seulement */
+  --accent-ink:#8f5a10;      /* accent lisible sur fond clair */
+  --ok:#176b45;
+  --ok-bg:#e6f2ea;
+  --bad:#a63a2e;
+  --bad-bg:#f8e9e6;
+  --radius:14px;
+  --radius-sm:10px;
+  --shadow:0 1px 2px rgba(14,58,54,.05),0 12px 32px -16px rgba(14,58,54,.22);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none!important}
+}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Libre Franklin",system-ui,-apple-system,sans-serif;
+  font-size:16px;line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  padding-bottom:calc(88px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+a{-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid rgba(227,166,61,.65);outline-offset:2px;border-radius:4px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+@media(max-width:640px){.wrap{padding:0 18px}}
+
+/* ————— Barre supérieure ————— */
+.topbar{
+  position:sticky;top:0;z-index:30;
+  background:rgba(255,255,255,.94);backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.topbar .wrap{display:flex;align-items:center;gap:16px;min-height:64px}
+.brand{font-weight:800;font-size:1.06rem;letter-spacing:-.01em;white-space:nowrap}
+.brand span{color:var(--accent-ink)}
+.topnav{margin-left:auto;display:flex;align-items:center;gap:4px}
+.topnav a{
+  color:var(--muted);text-decoration:none;font-weight:600;font-size:.94rem;
+  padding:9px 12px;border-radius:var(--radius-sm);
+  transition:color .15s ease,background .15s ease;
+}
+.topnav a:hover{color:var(--ink);background:var(--primary-soft)}
+.topnav a.contact-link{background:var(--primary);color:#fff;padding:10px 18px;margin-left:8px}
+.topnav a.contact-link:hover{background:var(--primary-hover)}
+@media(max-width:680px){.topnav a:not(.contact-link){display:none}}
+
+/* ————— Hero ————— */
+.hero{background:var(--primary);color:#f2f5f3}
+.hero .wrap{padding:72px 24px 0}
+@media(max-width:640px){.hero .wrap{padding:48px 18px 0}}
+.role{
+  margin:0 0 20px;font-size:.92rem;font-weight:600;color:#b9cdc6;
+  display:flex;align-items:center;gap:12px;
+}
+.role::before{content:"";width:32px;height:2px;background:var(--accent);flex:none}
+.hero h1{
+  margin:0 0 20px;max-width:17ch;
+  font-size:clamp(2.3rem,6vw,3.6rem);line-height:1.08;
+  letter-spacing:-.025em;font-weight:800;text-wrap:balance;
+}
+.hero h1 em{
+  font-family:"Newsreader",Georgia,serif;font-style:italic;font-weight:500;
+  letter-spacing:-.01em;color:var(--accent);
+}
+.lead{margin:0 0 36px;max-width:56ch;font-size:1.13rem;line-height:1.65;color:#cfded8}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;
+  min-height:52px;padding:14px 26px;border-radius:var(--radius-sm);
+  border:1px solid transparent;text-decoration:none;
+  font-weight:700;font-size:1rem;line-height:1.2;
+  transition:background .15s ease,border-color .15s ease;
+}
+.btn-accent{background:var(--accent);color:#2b1d05}
+.btn-accent:hover{background:#eeb558}
+.btn-ghost{border-color:#3d665f;color:#f2f5f3}
+.btn-ghost:hover{background:rgba(255,255,255,.07);border-color:#54837a}
+.trades{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  margin-top:56px;border-top:1px solid #26514b;
+}
+.trade{
+  padding:20px 16px 24px 0;font-weight:600;font-size:.98rem;color:#e6efeb;
+}
+.trade + .trade{border-left:1px solid #26514b;padding-left:20px}
+.trade small{display:block;margin-top:2px;font-weight:500;font-size:.86rem;color:#9db8b0}
+@media(max-width:680px){
+  .trades{grid-template-columns:1fr 1fr;margin-top:44px}
+  .trade{padding:16px 12px 18px 0}
+  .trade:nth-child(3){border-left:none;padding-left:0}
+  .trade:nth-child(n+3){border-top:1px solid #26514b}
+}
+
+/* ————— Sections ————— */
+section{padding:72px 0 8px}
+@media(max-width:640px){section{padding:52px 0 4px}}
+h2{
+  margin:0 0 12px;font-size:clamp(1.7rem,4vw,2.3rem);
+  line-height:1.15;letter-spacing:-.02em;font-weight:800;text-wrap:balance;
+}
+.sub{margin:0 0 36px;max-width:62ch;color:var(--muted);font-size:1.05rem}
+
+/* ————— Plaintes ————— */
+.pains{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:900px){.pains{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.pains{grid-template-columns:1fr}}
+.pain{
+  background:var(--surface);border:1px solid var(--line);
+  border-radius:var(--radius);padding:24px;
+  display:flex;flex-direction:column;
+}
+.pain .who{
+  margin:0 0 14px;font-size:.82rem;font-weight:700;
+  letter-spacing:.06em;text-transform:uppercase;color:var(--accent-ink);
+}
+.pain .quote{
+  margin:0 0 14px;
+  font-family:"Newsreader",Georgia,serif;font-style:italic;font-weight:500;
+  font-size:1.28rem;line-height:1.35;color:var(--ink);
+}
+.pain .fix{margin:auto 0 0;padding-top:14px;border-top:1px solid var(--line);
+  color:var(--muted);font-size:.95rem}
+.pain .fix b{color:var(--ok)}
+
+/* ————— Démos ————— */
+.tabs{
+  display:inline-flex;gap:4px;padding:4px;flex-wrap:wrap;
+  background:var(--primary-soft);border:1px solid var(--line);
+  border-radius:12px;margin-bottom:16px;max-width:100%;
+}
+.tab{
+  border:none;background:transparent;color:var(--muted);
+  font-weight:700;font-size:.96rem;min-height:44px;
+  padding:10px 20px;border-radius:9px;
+  transition:background .15s ease,color .15s ease;
+}
+.tab:hover{color:var(--ink)}
+.tab[aria-selected="true"]{background:var(--primary);color:#fff}
+@media(max-width:600px){
+  .tabs{display:flex}
+  .tab{flex:1 1 0;padding:10px 8px;font-size:.9rem}
+}
+.frame{
+  background:var(--surface);border:1px solid var(--line-strong);
+  border-radius:18px;overflow:hidden;box-shadow:var(--shadow);
+}
+.frame-bar{
+  display:flex;align-items:center;gap:14px;
+  padding:12px 16px;background:var(--bg);border-bottom:1px solid var(--line);
+}
+.dots{display:flex;gap:7px;flex:none}
+.dot{width:11px;height:11px;border-radius:50%;background:var(--line-strong)}
+.frame-url{
+  flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  background:var(--surface);border:1px solid var(--line);border-radius:8px;
+  padding:6px 14px;font-size:.85rem;color:var(--muted);text-align:center;
+}
+.demo{display:none}
+.demo.active{display:block}
+.d-hero{background:var(--primary);color:#f2f5f3;padding:36px 40px 32px}
+.d-hero .d-tag{
+  margin:0 0 10px;font-size:.82rem;font-weight:700;
+  letter-spacing:.06em;text-transform:uppercase;color:var(--accent);
+}
+.d-hero h3{margin:0 0 6px;font-size:clamp(1.55rem,4vw,2rem);
+  line-height:1.15;letter-spacing:-.02em;font-weight:800}
+.d-hero p{margin:0;color:#c3d6cf;font-size:1rem}
+.d-body{padding:32px 40px 40px}
+@media(max-width:640px){
+  .d-hero{padding:28px 22px 24px}
+  .d-body{padding:24px 22px 30px}
+}
+.field{margin-bottom:16px}
+.field label{display:block;margin-bottom:7px;font-weight:600;font-size:.92rem}
+.field input,.field select{
+  width:100%;min-height:50px;padding:12px 14px;
+  border:1px solid var(--line-strong);border-radius:var(--radius-sm);
+  background:var(--surface);font-size:1rem;
+  transition:border-color .15s ease,box-shadow .15s ease;
+}
+.field input::placeholder{color:#8a9a93}
+.field input:focus,.field select:focus{
+  outline:none;border-color:var(--primary);
+  box-shadow:0 0 0 3px rgba(20,82,76,.16);
+}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:640px){.grid2{grid-template-columns:1fr;gap:0}}
+.d-btn{
+  width:100%;min-height:54px;padding:15px 24px;margin-top:4px;
+  border:none;border-radius:var(--radius-sm);
+  background:var(--primary);color:#fff;
+  font-weight:700;font-size:1.02rem;
+  transition:background .15s ease;
+}
+.d-btn:hover:not(:disabled){background:var(--primary-hover)}
+.d-btn:disabled{background:var(--line-strong);color:#f2f5f3;cursor:not-allowed}
+.result{
+  display:none;margin-top:18px;padding:18px 20px;
+  border-radius:var(--radius-sm);font-size:.98rem;line-height:1.65;
+}
+.result.show{display:block;background:var(--ok-bg);border:1px solid #b9d8c4}
+.result.warn{background:var(--bad-bg);border-color:#e3c0b9}
+.result .code{font-weight:700;letter-spacing:.02em;font-variant-numeric:tabular-nums}
+.demo-note{margin:20px 0 0;color:var(--muted);font-size:.97rem;max-width:66ch}
+.demo-note b{color:var(--ink)}
+
+/* Restaurant */
+.status{
+  display:inline-flex;align-items:center;gap:8px;margin-top:18px;
+  padding:7px 14px;border-radius:999px;
+  background:rgba(255,255,255,.1);color:#d9ead9;
+  font-size:.87rem;font-weight:600;
+}
+.status::before{content:"";width:8px;height:8px;border-radius:50%;background:#5fce8f;flex:none}
+.status.closed{color:#f3d3cc}
+.status.closed::before{background:#e08a7a}
+.menu-item{
+  display:grid;grid-template-columns:1fr auto auto;align-items:center;
+  gap:8px 20px;padding:18px 0;border-bottom:1px solid var(--line);
+}
+.menu-item:first-child{padding-top:2px}
+.mi-name{font-weight:700;font-size:1.02rem}
+.mi-desc{margin-top:1px;font-size:.9rem;color:var(--muted)}
+.mi-price{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.qty{display:flex;align-items:center;gap:4px}
+.qty button{
+  width:40px;height:40px;border-radius:var(--radius-sm);
+  border:1px solid var(--line-strong);background:var(--surface);
+  font-size:1.15rem;font-weight:600;line-height:1;
+  transition:background .15s ease,border-color .15s ease;
+}
+.qty button:hover{background:var(--primary-soft);border-color:var(--primary)}
+.qty .n{min-width:32px;text-align:center;font-weight:700;font-variant-numeric:tabular-nums}
+@media(max-width:480px){
+  .menu-item{grid-template-columns:1fr auto;gap:6px 14px}
+  .qty{grid-column:1 / -1;justify-self:start}
+}
+.total-row{
+  display:flex;justify-content:space-between;align-items:baseline;
+  padding:20px 0 4px;font-size:1.15rem;font-weight:800;
+  font-variant-numeric:tabular-nums;
+}
+.sim{
+  margin-top:24px;padding:18px 20px;border-radius:var(--radius-sm);
+  background:var(--bg);border:1px dashed var(--line-strong);
+  display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+  font-size:.94rem;color:var(--muted);
+}
+.sim b{color:var(--ink)}
+.sim button{
+  margin-left:auto;min-height:44px;padding:10px 18px;
+  border:1px solid var(--primary);border-radius:var(--radius-sm);
+  background:var(--surface);color:var(--primary);font-weight:700;
+  transition:background .15s ease,color .15s ease;
+}
+.sim button:hover{background:var(--primary);color:#fff}
+@media(max-width:560px){.sim button{margin-left:0;width:100%}}
+
+/* Garage */
+.slots{display:flex;gap:8px;flex-wrap:wrap}
+.slot{
+  min-height:46px;padding:10px 16px;border-radius:var(--radius-sm);
+  border:1px solid var(--line-strong);background:var(--surface);
+  font-weight:600;font-variant-numeric:tabular-nums;
+  transition:background .15s ease,border-color .15s ease,color .15s ease;
+}
+.slot:hover:not(:disabled){border-color:var(--primary)}
+.slot[aria-pressed="true"]{background:var(--primary);border-color:var(--primary);color:#fff}
+.slot.taken{color:#9db0a8;text-decoration:line-through;cursor:not-allowed;background:var(--bg)}
+.garage-price{margin:-4px 0 20px;font-weight:600;color:var(--primary);font-variant-numeric:tabular-nums}
+
+/* Clinique / salon */
+.bill{
+  margin-bottom:20px;padding:8px 22px;
+  background:var(--bg);border:1px solid var(--line);border-radius:var(--radius-sm);
+  font-variant-numeric:tabular-nums;
+}
+.bill .row{display:flex;justify-content:space-between;gap:16px;padding:12px 0}
+.bill .row + .row{border-top:1px solid var(--line)}
+.bill .row.due{border-top:2px solid var(--ink);font-weight:800;font-size:1.1rem}
+.bill .neg{color:var(--ok);font-weight:700}
+.bill .row span:last-child{white-space:nowrap}
+
+/* ————— Prix ————— */
+.prices{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:stretch}
+@media(max-width:720px){.prices{grid-template-columns:1fr}}
+.price-card{
+  background:var(--surface);border:1px solid var(--line);
+  border-radius:18px;padding:32px;
+}
+.price-card.featured{background:var(--primary);border-color:var(--primary);color:#f2f5f3}
+.amount{font-size:3rem;font-weight:800;letter-spacing:-.03em;line-height:1;font-variant-numeric:tabular-nums}
+.amount small{font-size:1rem;font-weight:600;letter-spacing:0;color:var(--muted)}
+.price-card.featured .amount small{color:#b9cdc6}
+.price-card h3{margin:14px 0 20px;font-size:1.2rem;letter-spacing:-.01em}
+.price-card ul{margin:0;padding:0;list-style:none}
+.price-card li{
+  position:relative;padding:10px 0 10px 30px;color:var(--muted);
+  border-top:1px solid var(--line);
+}
+.price-card.featured li{color:#cfded8;border-top-color:#26514b}
+.price-card li::before{
+  content:"✓";position:absolute;left:2px;top:10px;
+  font-weight:800;color:var(--ok);
+}
+.price-card.featured li::before{color:var(--accent)}
+
+/* ————— À propos ————— */
+.about{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:start}
+@media(max-width:820px){.about{grid-template-columns:1fr;gap:28px}}
+.about p{margin:0 0 16px;color:var(--muted);font-size:1.04rem;max-width:58ch}
+.about p b{color:var(--ink)}
+.skills{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.skill{
+  padding:8px 15px;border-radius:999px;
+  background:var(--primary-soft);color:var(--primary);
+  font-weight:600;font-size:.9rem;
+}
+.steps{
+  background:var(--surface);border:1px solid var(--line);
+  border-radius:18px;padding:8px 28px 12px;
+}
+.steps h3{margin:22px 0 6px;font-size:1.15rem;letter-spacing:-.01em}
+.step{display:flex;gap:18px;padding:16px 0;border-top:1px solid var(--line)}
+.step:first-of-type{border-top:none}
+.step .num{
+  flex:none;width:34px;height:34px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  background:var(--primary-soft);color:var(--primary);
+  font-weight:800;font-size:.95rem;
+}
+.step p{margin:4px 0 0;color:var(--muted);font-size:.97rem}
+.step p b{color:var(--ink)}
+
+/* ————— Contact ————— */
+.contact{
+  background:var(--primary);color:#f2f5f3;border-radius:20px;
+  padding:48px;margin:72px 0 28px;
+}
+@media(max-width:640px){.contact{padding:36px 26px;margin-top:56px}}
+.contact h2{color:#fff}
+.contact p{margin:0 0 28px;max-width:54ch;color:#cfded8;font-size:1.05rem}
+.contact .btn{word-break:break-all;text-align:center}
+footer{color:var(--muted);font-size:.9rem;padding-bottom:16px}
+
+/* ————— Bouton flottant (mobile seulement) ————— */
+.floating{
+  position:fixed;left:16px;right:16px;z-index:40;
+  bottom:calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  background:var(--primary);color:#fff;text-decoration:none;
+  font-weight:700;font-size:1rem;text-align:center;
+  border-radius:12px;padding:16px;
+  box-shadow:0 12px 28px -8px rgba(14,58,54,.45);
+}
+@media(min-width:761px){
+  .floating{display:none}
+  body{padding-bottom:0}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <div class="brand">Achraf Leyne<span>.</span></div>
+    <nav class="topnav" aria-label="Navigation principale">
+      <a href="#problemes">Problèmes</a>
+      <a href="#demos">Démos</a>
+      <a href="#prix">Prix</a>
+      <a href="#apropos">À propos</a>
+      <a class="contact-link" href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <p class="role">Achraf Leyne — développeur web à Québec</p>
+    <h1>Votre site fait perdre des clients. <em>Je le répare.</em></h1>
+    <p class="lead">Commandes prises quand vous êtes fermé. Réservations perdues. Téléphone qui ne répond pas. Ce sont des problèmes simples, à prix fixe, réglés en quelques jours.</p>
+    <div class="hero-actions">
+      <a class="btn btn-accent" href="#demos">Voir les démos en direct</a>
+      <a class="btn btn-ghost" href="#prix">99 $ / 149 $ — prix fixes</a>
+    </div>
+    <div class="trades">
+      <div class="trade">Restaurants<small>Commandes en ligne</small></div>
+      <div class="trade">Garages<small>Rendez-vous en ligne</small></div>
+      <div class="trade">Cliniques<small>Réservations confirmées</small></div>
+      <div class="trade">Salons<small>Dépôt déduit de la facture</small></div>
+    </div>
+  </div>
+</div>
+
+<main class="wrap">
+
+  <section id="problemes">
+    <h2>Ce que vos clients vous reprochent</h2>
+    <p class="sub">Je lis les avis Google des commerces de Québec. Voici les plaintes qui reviennent — et comment je les règle.</p>
+    <div class="pains">
+      <article class="pain">
+        <p class="who">Restaurant</p>
+        <p class="quote">« J'ai commandé en ligne, mais c'était fermé. »</p>
+        <p class="fix"><b>Réglé :</b> les commandes se ferment toutes seules selon vos heures d'ouverture.</p>
+      </article>
+      <article class="pain">
+        <p class="who">Restaurant</p>
+        <p class="quote">« Ils ont pris la mauvaise adresse au téléphone. »</p>
+        <p class="fix"><b>Réglé :</b> le client écrit son adresse et la confirme avant l'envoi. Plus d'erreur.</p>
+      </article>
+      <article class="pain">
+        <p class="who">Garage · Clinique</p>
+        <p class="quote">« Personne ne répond au téléphone. »</p>
+        <p class="fix"><b>Réglé :</b> rendez-vous en ligne, confirmation immédiate. Le client n'attend plus.</p>
+      </article>
+      <article class="pain">
+        <p class="who">Clinique · Salon</p>
+        <p class="quote">« Ma réservation était perdue. »</p>
+        <p class="fix"><b>Réglé :</b> chaque réservation a un code et vous arrive par courriel, noir sur blanc.</p>
+      </article>
+      <article class="pain">
+        <p class="who">Salon · Clinique</p>
+        <p class="quote">« Mon dépôt n'a pas été déduit de la facture. »</p>
+        <p class="fix"><b>Réglé :</b> total, dépôt et solde affichés avant le paiement. Aucune surprise à la caisse.</p>
+      </article>
+      <article class="pain">
+        <p class="who">Tous les commerces</p>
+        <p class="quote">« Le prix en ligne n'est pas le même qu'en magasin. »</p>
+        <p class="fix"><b>Réglé :</b> un seul prix, partout. Vous le changez à un seul endroit.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="demos">
+    <h2>Démos en direct — essayez-les</h2>
+    <p class="sub">Ce ne sont pas des images. Commandez, prenez rendez-vous, réservez : tout fonctionne, comme sur le site que je livrerais à votre commerce.</p>
+
+    <div class="tabs" role="tablist" aria-label="Démos">
+      <button class="tab" role="tab" aria-selected="true" data-demo="resto" type="button">Restaurant</button>
+      <button class="tab" role="tab" aria-selected="false" data-demo="garage" type="button">Garage</button>
+      <button class="tab" role="tab" aria-selected="false" data-demo="salon" type="button">Clinique / Salon</button>
+    </div>
+
+    <div class="frame">
+      <div class="frame-bar" aria-hidden="true">
+        <span class="dots"><span class="dot"></span><span class="dot"></span><span class="dot"></span></span>
+        <span class="frame-url" id="frameUrl">demo-restaurant.achrafleyne.ca</span>
+      </div>
+
+      <!-- RESTAURANT -->
+      <div class="demo active" id="demo-resto">
+        <div class="d-hero">
+          <p class="d-tag">Démo — commande en ligne</p>
+          <h3>Restaurant Le Petit Four</h3>
+          <p>Cuisine maison · Livraison à Québec · Tous les jours 11 h – 21 h</p>
+          <span class="status" id="restoStatus">Ouvert — commandes acceptées</span>
+        </div>
+        <div class="d-body">
+          <div id="menuList"></div>
+          <div class="total-row"><span>Total</span><span id="restoTotal">0,00 $</span></div>
+          <div class="grid2" style="margin-top:18px">
+            <div class="field">
+              <label for="restoName">Votre nom</label>
+              <input id="restoName" type="text" placeholder="Ex. : Marie Tremblay" autocomplete="name">
+            </div>
+            <div class="field">
+              <label for="restoAddr">Adresse de livraison</label>
+              <input id="restoAddr" type="text" placeholder="Ex. : 123, rue Saint-Jean" autocomplete="street-address">
+            </div>
+          </div>
+          <button class="d-btn" id="restoOrder" type="button">Commander</button>
+          <div class="result" id="restoResult" role="status"></div>
+          <div class="sim">
+            <span><b>Essayez :</b> simulez la fermeture et voyez ce que voit le client.</span>
+            <button id="restoToggle" type="button">Simuler : fermé</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- GARAGE -->
+      <div class="demo" id="demo-garage">
+        <div class="d-hero">
+          <p class="d-tag">Démo — rendez-vous en ligne</p>
+          <h3>Garage du Centre</h3>
+          <p>Prenez rendez-vous en ligne — pas besoin d'appeler. Lun – Ven, 8 h – 17 h 30</p>
+        </div>
+        <div class="d-body">
+          <div class="grid2">
+            <div class="field">
+              <label for="garageService">Service</label>
+              <select id="garageService">
+                <option value="79">Changement d'huile — 79 $</option>
+                <option value="49">Changement de pneus — 49 $</option>
+                <option value="129">Freins (inspection + plaquettes) — dès 129 $</option>
+                <option value="99">Diagnostic électronique — 99 $</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="garageCar">Votre véhicule</label>
+              <input id="garageCar" type="text" placeholder="Ex. : Honda Civic 2019">
+            </div>
+          </div>
+          <p class="garage-price" id="garagePrice"></p>
+
+          <div class="field">
+            <label>Choisissez une heure (demain)</label>
+            <div class="slots" id="slotList"></div>
+          </div>
+
+          <div class="grid2">
+            <div class="field">
+              <label for="garageName">Votre nom</label>
+              <input id="garageName" type="text" placeholder="Ex. : Jean Côté" autocomplete="name">
+            </div>
+            <div class="field">
+              <label for="garagePhone">Téléphone</label>
+              <input id="garagePhone" type="tel" placeholder="418 555-1234" autocomplete="tel">
+            </div>
+          </div>
+          <button class="d-btn" id="garageBook" type="button">Prendre rendez-vous</button>
+          <div class="result" id="garageResult" role="status"></div>
+        </div>
+      </div>
+
+      <!-- CLINIQUE / SALON -->
+      <div class="demo" id="demo-salon">
+        <div class="d-hero">
+          <p class="d-tag">Démo — réservation et dépôt</p>
+          <h3>Studio Bella — Salon &amp; soins</h3>
+          <p>Réservez en ligne. Le dépôt est déduit devant vous, avant de payer.</p>
+        </div>
+        <div class="d-body">
+          <div class="grid2">
+            <div class="field">
+              <label for="salonService">Service</label>
+              <select id="salonService">
+                <option value="45">Coupe — 45 $</option>
+                <option value="95" selected>Coloration — 95 $</option>
+                <option value="130">Balayage — 130 $</option>
+                <option value="85">Soin du visage — 85 $</option>
+                <option value="70">Massage 60 min — 70 $</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="salonWhen">Rendez-vous</label>
+              <select id="salonWhen">
+                <option>Demain, 10 h 00</option>
+                <option>Demain, 14 h 30</option>
+                <option>Samedi, 9 h 00</option>
+                <option>Samedi, 13 h 00</option>
+              </select>
+            </div>
+          </div>
+          <div class="bill" aria-live="polite">
+            <div class="row"><span id="billService">Coloration</span><span id="billTotal">95,00 $</span></div>
+            <div class="row"><span>Dépôt payé à la réservation</span><span class="neg" id="billDeposit">− 20,00 $</span></div>
+            <div class="row due"><span>Solde à payer sur place</span><span id="billDue">75,00 $</span></div>
+          </div>
+          <button class="d-btn" id="salonBook" type="button">Réserver et payer le dépôt de 20 $</button>
+          <div class="result" id="salonResult" role="status"></div>
+        </div>
+      </div>
+    </div>
+
+    <p class="demo-note"><b>Votre commerce est différent ?</b> Le principe reste le même : le client trouve l'information, commande ou réserve, et reçoit une confirmation immédiate.</p>
+  </section>
+
+  <section id="prix">
+    <h2>Deux prix. C'est tout.</h2>
+    <p class="sub">Pas de taux horaire qui gonfle. Vous savez le prix avant que je commence, et vous ne payez rien avant que je comprenne votre problème.</p>
+    <div class="prices">
+      <article class="price-card">
+        <div class="amount">99 $ <small>fixe</small></div>
+        <h3>Je répare le problème</h3>
+        <ul>
+          <li>Commandes fermées quand vous êtes fermé</li>
+          <li>Heures et prix corrigés partout (site, Google)</li>
+          <li>Dépôt déduit automatiquement de la facture</li>
+          <li>Formulaire brisé, courriel qui ne rentre plus</li>
+        </ul>
+      </article>
+      <article class="price-card featured">
+        <div class="amount">149 $ <small>fixe</small></div>
+        <h3>Commandes ou réservations en ligne</h3>
+        <ul>
+          <li>Commande en ligne avec adresse confirmée</li>
+          <li>Rendez-vous en ligne (garage, clinique, salon)</li>
+          <li>Confirmation immédiate avec code, pour le client et pour vous</li>
+          <li>Je vous montre comment ça marche</li>
+        </ul>
+      </article>
+    </div>
+    <p class="demo-note">Site complet neuf : prix fixe donné après avoir vu votre commerce. Jamais de surprise après.</p>
+  </section>
+
+  <section id="apropos">
+    <h2>Qui je suis</h2>
+    <div class="about">
+      <div>
+        <p>Je m'appelle <b>Achraf Leyne</b>. Développeur web et technicien IT à Québec, diplômé en programmation du Collège La Cité (2025).</p>
+        <p>J'ai travaillé en soutien IT et en conception web pour des entreprises d'ici. Je parle français et anglais. Je ne vends pas de gros forfaits : je répare le problème précis qui vous fait perdre des clients, à prix fixe, et je vous montre le résultat.</p>
+        <div class="skills">
+          <span class="skill">Sites web</span>
+          <span class="skill">Commandes en ligne</span>
+          <span class="skill">Rendez-vous en ligne</span>
+          <span class="skill">Microsoft 365</span>
+          <span class="skill">Windows</span>
+          <span class="skill">Service bilingue FR / EN</span>
+        </div>
+      </div>
+      <div class="steps">
+        <h3>Comment ça se passe</h3>
+        <div class="step"><span class="num">1</span><p><b>Vous m'écrivez le problème.</b> Une phrase suffit.</p></div>
+        <div class="step"><span class="num">2</span><p><b>Je vous donne le prix fixe.</b> 99 $ ou 149 $ dans la plupart des cas.</p></div>
+        <div class="step"><span class="num">3</span><p><b>Je répare et je vous montre.</b> Vous testez vous-même, comme les démos ci-dessus.</p></div>
+        <div class="step"><span class="num">4</span><p><b>Vous payez quand ça marche.</b> Sans contrat, sans abonnement forcé.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="contact" id="contact">
+    <h2>Un problème sur votre site ?</h2>
+    <p>Écrivez-moi en une phrase ce qui ne marche pas. Je réponds avec un prix fixe — ou je vous dis honnêtement si ce n'est pas dans mes cordes.</p>
+    <a class="btn btn-accent" href="mailto:achraf.leyne@gmail.com?subject=Mon%20site%20web%20—%20un%20probl%C3%A8me%20%C3%A0%20r%C3%A9parer">Écrire à achraf.leyne@gmail.com</a>
+  </div>
+
+  <footer>Achraf Leyne — développeur web, Québec. Les commerces des démos sont fictifs ; les problèmes, eux, sont réels.</footer>
+</main>
+
+<a class="floating" href="#contact">Écrivez-moi — réponse avec prix fixe</a>
+
+<script>
+(function(){
+  "use strict";
+  var money = function(n){ return n.toFixed(2).replace(".", ",") + " $"; };
+  var code = function(p){ return p + "-" + Math.random().toString(36).slice(2,7).toUpperCase(); };
+  var esc = function(s){ return s.replace(/[&<>"']/g, function(c){
+    return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); };
+  function show(el, html, warn){
+    el.className = "result show" + (warn ? " warn" : "");
+    el.innerHTML = html;
+  }
+
+  /* tabs */
+  var urls = { resto:"demo-restaurant.achrafleyne.ca",
+               garage:"demo-garage.achrafleyne.ca",
+               salon:"demo-salon.achrafleyne.ca" };
+  document.querySelectorAll(".tab").forEach(function(tab){
+    tab.addEventListener("click", function(){
+      document.querySelectorAll(".tab").forEach(function(t){ t.setAttribute("aria-selected","false"); });
+      tab.setAttribute("aria-selected","true");
+      document.querySelectorAll(".demo").forEach(function(d){ d.classList.remove("active"); });
+      document.getElementById("demo-" + tab.dataset.demo).classList.add("active");
+      document.getElementById("frameUrl").textContent = urls[tab.dataset.demo];
+    });
+  });
+
+  /* restaurant */
+  var menu = [
+    { name:"Poutine maison", desc:"Frites, fromage en grains, sauce au poivre", price:13.50, qty:0 },
+    { name:"Burger du Petit Four", desc:"Bœuf, cheddar, sauce secrète, frites", price:16.95, qty:0 },
+    { name:"Salade César au poulet", desc:"Poulet grillé, parmesan, croûtons maison", price:15.50, qty:0 },
+    { name:"Soupe du jour", desc:"Faite ce matin, pain de campagne", price:7.25, qty:0 }
+  ];
+  var menuList = document.getElementById("menuList");
+  function renderMenu(){
+    menuList.innerHTML = menu.map(function(item, i){
+      return '<div class="menu-item"><div><div class="mi-name">' + item.name + '</div>' +
+        '<div class="mi-desc">' + item.desc + '</div></div>' +
+        '<span class="mi-price">' + money(item.price) + '</span>' +
+        '<span class="qty"><button type="button" data-i="' + i + '" data-d="-1" aria-label="Retirer">−</button>' +
+        '<span class="n">' + item.qty + '</span>' +
+        '<button type="button" data-i="' + i + '" data-d="1" aria-label="Ajouter">+</button></span></div>';
+    }).join("");
+    document.getElementById("restoTotal").textContent =
+      money(menu.reduce(function(s,m){ return s + m.price * m.qty; }, 0));
+    menuList.querySelectorAll("button").forEach(function(b){
+      b.addEventListener("click", function(){
+        var item = menu[+b.dataset.i];
+        item.qty = Math.max(0, Math.min(20, item.qty + (+b.dataset.d)));
+        renderMenu();
+      });
+    });
+  }
+  renderMenu();
+
+  var restoOpen = true;
+  var restoStatus = document.getElementById("restoStatus");
+  var restoOrder = document.getElementById("restoOrder");
+  var restoResult = document.getElementById("restoResult");
+  document.getElementById("restoToggle").addEventListener("click", function(){
+    restoOpen = !restoOpen;
+    this.textContent = restoOpen ? "Simuler : fermé" : "Simuler : ouvert";
+    restoStatus.textContent = restoOpen ? "Ouvert — commandes acceptées"
+                                        : "Fermé — réouverture demain à 11 h";
+    restoStatus.classList.toggle("closed", !restoOpen);
+    restoOrder.disabled = !restoOpen;
+    restoOrder.textContent = restoOpen ? "Commander" : "Fermé — commandes en pause";
+    restoResult.className = "result"; restoResult.textContent = "";
+  });
+  restoOrder.addEventListener("click", function(){
+    var items = menu.filter(function(m){ return m.qty > 0; });
+    var name = document.getElementById("restoName").value.trim();
+    var addr = document.getElementById("restoAddr").value.trim();
+    if (!items.length){ show(restoResult, "Choisissez au moins un plat avec le bouton +.", true); return; }
+    if (!name || !addr){
+      show(restoResult, "Il manque votre nom ou l'adresse. On confirme l'adresse avant l'envoi — pas d'erreur au téléphone.", true);
+      return;
+    }
+    var total = items.reduce(function(s,m){ return s + m.price * m.qty; }, 0);
+    show(restoResult, "<b>Commande confirmée, " + esc(name) + ".</b><br>" +
+      items.map(function(m){ return m.qty + " × " + m.name; }).join(" · ") +
+      "<br>Total : <b>" + money(total) + "</b> — le même prix qu'au téléphone et en magasin." +
+      "<br>Livraison à : <b>" + esc(addr) + "</b>" +
+      '<br>Numéro de commande : <span class="code">' + code("CMD") + "</span>");
+  });
+
+  /* garage */
+  var slots = ["8 h 00","9 h 30","11 h 00","13 h 00","14 h 30","16 h 00"];
+  var taken = { "9 h 30": true, "14 h 30": true };
+  var slotSel = "8 h 00";
+  var slotList = document.getElementById("slotList");
+  function renderSlots(){
+    slotList.innerHTML = slots.map(function(s){
+      var isTaken = !!taken[s];
+      return '<button type="button" class="slot' + (isTaken ? " taken" : "") + '" data-s="' + s + '"' +
+        ' aria-pressed="' + (s === slotSel) + '"' + (isTaken ? " disabled" : "") + ">" +
+        s + (isTaken ? " · pris" : "") + "</button>";
+    }).join("");
+    slotList.querySelectorAll("button:not([disabled])").forEach(function(b){
+      b.addEventListener("click", function(){ slotSel = b.dataset.s; renderSlots(); });
+    });
+  }
+  renderSlots();
+
+  var garageService = document.getElementById("garageService");
+  function garagePrice(){
+    document.getElementById("garagePrice").textContent =
+      "Prix affiché : " + money(+garageService.value) + " — le même prix en ligne et au comptoir.";
+  }
+  garageService.addEventListener("change", garagePrice);
+  garagePrice();
+
+  document.getElementById("garageBook").addEventListener("click", function(){
+    var res = document.getElementById("garageResult");
+    var name = document.getElementById("garageName").value.trim();
+    var car = document.getElementById("garageCar").value.trim();
+    var phone = document.getElementById("garagePhone").value.trim();
+    if (!name || !phone){ show(res, "Entrez votre nom et votre téléphone pour recevoir la confirmation.", true); return; }
+    var service = garageService.options[garageService.selectedIndex].text.split(" — ")[0];
+    show(res, "<b>Rendez-vous confirmé, " + esc(name) + ".</b><br>" +
+      esc(service) + (car ? " · " + esc(car) : "") + " · demain à " + slotSel +
+      "<br>Prix affiché : <b>" + money(+garageService.value) + "</b>" +
+      '<br>Code de rendez-vous : <span class="code">' + code("RDV") + "</span>" +
+      "<br>Le garage reçoit la demande par courriel. Aucun appel à faire, aucune réservation perdue.");
+  });
+
+  /* clinique / salon */
+  var salonService = document.getElementById("salonService");
+  function updateBill(){
+    var total = +salonService.value;
+    document.getElementById("billService").textContent =
+      salonService.options[salonService.selectedIndex].text.split(" — ")[0];
+    document.getElementById("billTotal").textContent = money(total);
+    document.getElementById("billDeposit").textContent = "− " + money(20);
+    document.getElementById("billDue").textContent = money(total - 20);
+  }
+  salonService.addEventListener("change", updateBill);
+  updateBill();
+  document.getElementById("salonBook").addEventListener("click", function(){
+    var total = +salonService.value;
+    show(document.getElementById("salonResult"),
+      "<b>Rendez-vous réservé : " + esc(document.getElementById("salonWhen").value) + ".</b><br>" +
+      "Dépôt de 20,00 $ reçu et <b>déjà déduit</b>. Il restera <b>" + money(total - 20) +
+      "</b> à payer sur place — inscrit noir sur blanc." +
+      '<br>Code : <span class="code">' + code("RDV") + "</span>");
+  });
+})();
+</script>
+</body>
+</html>
